@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Savely</title>
+  <meta name="claude:search" content="Savely settings: edit your profile and photo, choose currency, theme and savings target, manage spending and income categories with colours, change your password, export or import a backup and delete your account.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page paints (prevents a white flash in dark mode) -->
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="logo" href="dashboard.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#00463c"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>Savely</a>
+    <nav>
+      <ul class="nav">
+          <li><a href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg><span>Dashboard</span></a></li>
+          <li><a href="transactions.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg><span>Transactions</span></a></li>
+          <li><a href="budgets.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg><span>Budgets</span></a></li>
+          <li><a href="goals.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg><span>Goals</span></a></li>
+          <li><a href="reports.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg><span>Reports</span></a></li>
+          <li><a href="settings.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <button class="btn sidebar-add btn-block" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg>New transaction</button>
+    <p class="sidebar-tip">Tip: press <kbd>N</kbd> anywhere to add a transaction.</p>
+    <div class="user-card">
+      <div class="avatar" data-avatar></div>
+      <div class="who"><strong data-user-name>…</strong><span data-user-email></span></div>
+      <button class="icon-btn" id="logout" type="button" aria-label="Log out" title="Log out"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-logout"/></svg></button>
+    </div>
+  </aside>
+  <div class="nav-scrim" id="nav-scrim"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="page-title">Settings</h1>
+        <p class="sub" id="page-sub">Your profile, preferences and data.</p>
+      </div>
+      <div class="topbar-actions">
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <div class="settings-layout">
+        <nav aria-label="Settings sections">
+          <ul class="settings-nav">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#preferences">Preferences</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#security">Password</a></li>
+            <li><a href="#data">Your data</a></li>
+          </ul>
+        </nav>
+
+        <div class="settings-sections">
+          <section class="panel" id="profile" aria-labelledby="profile-title">
+            <div class="panel-head"><h2 id="profile-title">Profile</h2></div>
+            <form id="profile-form" class="form-grid" novalidate>
+              <div class="avatar-edit span-2">
+                <div class="avatar" data-avatar id="avatar-preview"></div>
+                <label class="btn btn-ghost btn-small" for="avatar-input"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-upload"/></svg>Upload photo</label>
+                <input class="visually-hidden" type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp">
+                <button class="btn btn-ghost btn-small" type="button" id="avatar-remove">Remove</button>
+              </div>
+              <div class="field">
+                <label for="p-name">Full name</label>
+                <input class="input" id="p-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="p-email">Email</label>
+                <input class="input" id="p-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="span-2"><button class="btn btn-primary">Save profile</button></div>
+            </form>
+          </section>
+
+          <section class="panel" id="preferences" aria-labelledby="pref-title">
+            <div class="panel-head"><h2 id="pref-title">Preferences</h2></div>
+            <form id="pref-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="pref-currency">Currency</label>
+                <select class="select" id="pref-currency" name="currency">
+                  <option value="EUR">Euro (€)</option>
+                  <option value="USD">US dollar ($)</option>
+                  <option value="GBP">British pound (£)</option>
+                  <option value="CHF">Swiss franc (CHF)</option>
+                  <option value="ALL">Albanian lek (L)</option>
+                  <option value="MKD">Macedonian denar (ден)</option>
+                  <option value="TRY">Turkish lira (₺)</option>
+                </select>
+                <p class="hint">Amounts are shown in this currency. They are not converted.</p>
+              </div>
+              <div class="field">
+                <label for="pref-opening">Starting balance</label>
+                <input class="input" id="pref-opening" name="openingBalance" type="number" step="0.01">
+                <p class="hint">Money you had before your first transaction.</p>
+              </div>
+              <div class="field span-2">
+                <label for="pref-target">Monthly savings target: <output id="pref-target-out" for="pref-target">20%</output> of income</label>
+                <input id="pref-target" name="savingsTarget" type="range" min="0" max="60" step="5">
+              </div>
+              <fieldset class="span-2">
+                <legend class="label">Theme</legend>
+                <div class="theme-options" style="margin-top:8px">
+                  <label class="theme-option"><input type="radio" name="theme" value="system"><span><i style="background:linear-gradient(135deg,#fff 50%,#0b1613 50%)"></i>System</span></label>
+                  <label class="theme-option"><input type="radio" name="theme" value="light"><span><i style="background:#fff"></i>Light</span></label>
+                  <label class="theme-option"><input type="radio" name="theme" value="dark"><span><i style="background:#0b1613"></i>Dark</span></label>
+                </div>
+              </fieldset>
+              <div class="span-2"><button class="btn btn-primary">Save preferences</button></div>
+            </form>
+          </section>
+
+          <section class="panel" id="categories" aria-labelledby="cat-title">
+            <div class="panel-head">
+              <h2 id="cat-title">Categories</h2>
+              <div class="segmented" role="radiogroup" aria-label="Category type">
+                <label><input type="radio" name="cat-type" value="expense" checked><span>Expenses</span></label>
+                <label><input type="radio" name="cat-type" value="income"><span>Income</span></label>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table cat-table">
+                <caption class="visually-hidden">Your categories</caption>
+                <thead><tr><th scope="col">Colour</th><th scope="col">Name</th><th scope="col">Used</th><th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th></tr></thead>
+                <tbody id="cat-body"></tbody>
+              </table>
+            </div>
+            <form id="cat-form" class="toolbar" novalidate>
+              <div class="field" style="flex:0 0 auto">
+                <label for="new-cat-color">Colour</label>
+                <input type="color" id="new-cat-color" name="color" value="#257de0">
+              </div>
+              <div class="field">
+                <label for="new-cat-name">New category</label>
+                <input class="input" id="new-cat-name" name="name" type="text" maxlength="24" placeholder="e.g. Pets">
+              </div>
+              <button class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg>Add</button>
+            </form>
+          </section>
+
+          <section class="panel" id="security" aria-labelledby="sec-title">
+            <div class="panel-head"><h2 id="sec-title">Change password</h2></div>
+            <form id="password-form" class="form-grid" novalidate>
+              <div class="field span-2">
+                <label for="pw-current">Current password</label>
+                <input class="input" id="pw-current" name="currentPassword" type="password" autocomplete="current-password">
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input class="input" id="pw-new" name="newPassword" type="password" autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Repeat new password</label>
+                <input class="input" id="pw-confirm" name="confirmPassword" type="password" autocomplete="new-password">
+              </div>
+              <div class="span-2"><button class="btn btn-primary">Update password</button></div>
+            </form>
+          </section>
+
+          <section class="panel" id="data" aria-labelledby="data-title">
+            <div class="panel-head"><h2 id="data-title">Your data</h2></div>
+            <p class="muted">Everything is saved in this browser only. Download a backup to move it to another computer.</p>
+            <div class="toolbar">
+              <button class="btn btn-ghost" type="button" id="export-json"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"/></svg>Download backup</button>
+              <label class="btn btn-ghost" for="import-json"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-upload"/></svg>Restore backup</label>
+              <input class="visually-hidden" type="file" id="import-json" accept="application/json,.json">
+              <button class="btn btn-ghost" type="button" id="load-demo">Load sample data</button>
+            </div>
+          </section>
+
+          <section class="panel danger-zone" aria-labelledby="danger-title">
+            <div class="panel-head"><h2 id="danger-title">Danger zone</h2></div>
+            <p class="muted">Clearing data removes every transaction, budget and goal. Deleting your account also removes your profile. This cannot be undone.</p>
+            <div class="toolbar">
+              <button class="btn btn-ghost" type="button" id="clear-data">Clear all data</button>
+              <button class="btn btn-danger" type="button" id="delete-account"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-trash"/></svg>Delete account</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / edit transaction (shared by every page) -->
+  <dialog class="dialog" id="tx-dialog" aria-labelledby="tx-dialog-title">
+    <form id="tx-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tx-dialog-title">New transaction</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-close"/></svg></button>
+      </div>
+      <fieldset class="segmented full">
+        <legend class="visually-hidden">Type</legend>
+        <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+        <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      </fieldset>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tx-amount">Amount</label>
+          <input class="input" id="tx-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="tx-date">Date</label>
+          <input class="input" id="tx-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tx-category">Category</label>
+          <select class="select" id="tx-category" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="tx-method">Paid with</label>
+          <select class="select" id="tx-method" name="method">
+            <option value="card">Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank transfer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="tx-note">Description</label>
+          <input class="input" id="tx-note" name="note" type="text" maxlength="80" placeholder="e.g. Weekly groceries" list="note-suggestions">
+          <datalist id="note-suggestions">
+            <option value="Groceries"><option value="Coffee"><option value="Rent"><option value="Salary"><option value="Bus ticket"><option value="Electricity bill">
+          </datalist>
+        </div>
+        <div class="field span-2">
+          <label for="tx-tags">Tags <span class="muted">(optional, separated by commas)</span></label>
+          <input class="input" id="tx-tags" name="tags" type="text" placeholder="e.g. university, friends">
+        </div>
+        <label class="check span-2"><input type="checkbox" name="recurring" id="tx-recurring"> Repeat every month (rent, salary, subscriptions)</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" id="tx-submit" value="save">Add transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>

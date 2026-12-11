@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Savely</title>
+  <meta name="claude:search" content="Savely reports: totals for a chosen period, income versus spending by month, spending by category as a donut chart, a calendar heat map of daily spending, the biggest expenses and a printable monthly summary table.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page paints (prevents a white flash in dark mode) -->
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="logo" href="dashboard.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#00463c"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>Savely</a>
+    <nav>
+      <ul class="nav">
+          <li><a href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg><span>Dashboard</span></a></li>
+          <li><a href="transactions.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg><span>Transactions</span></a></li>
+          <li><a href="budgets.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg><span>Budgets</span></a></li>
+          <li><a href="goals.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg><span>Goals</span></a></li>
+          <li><a href="reports.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg><span>Reports</span></a></li>
+          <li><a href="settings.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <button class="btn sidebar-add btn-block" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg>New transaction</button>
+    <p class="sidebar-tip">Tip: press <kbd>N</kbd> anywhere to add a transaction.</p>
+    <div class="user-card">
+      <div class="avatar" data-avatar></div>
+      <div class="who"><strong data-user-name>…</strong><span data-user-email></span></div>
+      <button class="icon-btn" id="logout" type="button" aria-label="Log out" title="Log out"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-logout"/></svg></button>
+    </div>
+  </aside>
+  <div class="nav-scrim" id="nav-scrim"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="page-title">Reports</h1>
+        <p class="sub" id="page-sub"><span id="period-label">Trends over time</span></p>
+      </div>
+      <div class="topbar-actions">
+        <label class="visually-hidden" for="period">Period</label>
+        <select class="select" id="period" style="width:auto;min-height:42px">
+          <option value="3">Last 3 months</option>
+          <option value="6" selected>Last 6 months</option>
+          <option value="12">Last 12 months</option>
+          <option value="year">This year</option>
+        </select>
+        <button class="btn btn-ghost" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-print"/></svg><span class="btn-label">Print</span></button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <dl class="report-kpis" id="report-kpis">
+        <div><dt>Income</dt><dd id="r-income">—</dd></div>
+        <div><dt>Spent</dt><dd id="r-expense">—</dd></div>
+        <div><dt>Saved</dt><dd id="r-net">—</dd></div>
+        <div><dt>Average spent / month</dt><dd id="r-avg">—</dd></div>
+        <div><dt>Savings rate</dt><dd id="r-rate">—</dd></div>
+      </dl>
+
+      <div class="grid-2">
+        <section class="panel" aria-labelledby="r-flow-title">
+          <div class="panel-head">
+            <h2 id="r-flow-title">Income and spending</h2>
+            <ul class="legend"><li><i class="sw income"></i>Income</li><li><i class="sw expense"></i>Spent</li></ul>
+          </div>
+          <div class="fig fig-tall" id="r-flow"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="r-cat-title">
+          <div class="panel-head">
+            <h2 id="r-cat-title">Spending by category</h2>
+          </div>
+          <div class="fig fig-donut" id="r-donut"></div>
+          <ul class="hbars" id="r-cat-bars"></ul>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel" aria-labelledby="r-cal-title">
+          <div class="panel-head">
+            <h2 id="r-cal-title">Daily spending</h2>
+            <label class="visually-hidden" for="cal-month">Month</label>
+            <input class="input no-print" type="month" id="cal-month" style="width:auto;min-height:38px">
+          </div>
+          <div class="calendar" id="calendar"></div>
+          <div class="cal-scale"><span>Less</span><i style="background:var(--surface-2)"></i><i class="cal-day l1"></i><i class="cal-day l2"></i><i class="cal-day l3"></i><i class="cal-day l4"></i><span>More</span></div>
+          <p class="muted" id="cal-note"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="r-top-title">
+          <div class="panel-head">
+            <h2 id="r-top-title">Biggest expenses</h2>
+          </div>
+          <ol class="top-list" id="top-list"></ol>
+        </section>
+      </div>
+
+      <section aria-labelledby="r-table-title">
+        <div class="table-wrap">
+          <table class="data-table" id="month-table">
+            <caption id="r-table-title">Monthly summary</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col" class="col-amount">Income</th>
+                <th scope="col" class="col-amount">Spent</th>
+                <th scope="col" class="col-amount">Saved</th>
+                <th scope="col" class="col-amount">Rate</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / edit transaction (shared by every page) -->
+  <dialog class="dialog" id="tx-dialog" aria-labelledby="tx-dialog-title">
+    <form id="tx-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tx-dialog-title">New transaction</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-close"/></svg></button>
+      </div>
+      <fieldset class="segmented full">
+        <legend class="visually-hidden">Type</legend>
+        <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+        <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      </fieldset>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tx-amount">Amount</label>
+          <input class="input" id="tx-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="tx-date">Date</label>
+          <input class="input" id="tx-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tx-category">Category</label>
+          <select class="select" id="tx-category" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="tx-method">Paid with</label>
+          <select class="select" id="tx-method" name="method">
+            <option value="card">Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank transfer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="tx-note">Description</label>
+          <input class="input" id="tx-note" name="note" type="text" maxlength="80" placeholder="e.g. Weekly groceries" list="note-suggestions">
+          <datalist id="note-suggestions">
+            <option value="Groceries"><option value="Coffee"><option value="Rent"><option value="Salary"><option value="Bus ticket"><option value="Electricity bill">
+          </datalist>
+        </div>
+        <div class="field span-2">
+          <label for="tx-tags">Tags <span class="muted">(optional, separated by commas)</span></label>
+          <input class="input" id="tx-tags" name="tags" type="text" placeholder="e.g. university, friends">
+        </div>
+        <label class="check span-2"><input type="checkbox" name="recurring" id="tx-recurring"> Repeat every month (rent, salary, subscriptions)</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" id="tx-submit" value="save">Add transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/pages/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Savely</title>
+  <meta name="claude:search" content="The Savely dashboard: total balance, this month's income, spending and savings rate, a six-month balance chart, spending by category, budgets, goals and a currency converter. A personal finance overview like a bank app home screen.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page paints (prevents a white flash in dark mode) -->
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="logo" href="dashboard.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#00463c"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>Savely</a>
+    <nav>
+      <ul class="nav">
+          <li><a href="dashboard.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg><span>Dashboard</span></a></li>
+          <li><a href="transactions.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg><span>Transactions</span></a></li>
+          <li><a href="budgets.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg><span>Budgets</span></a></li>
+          <li><a href="goals.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg><span>Goals</span></a></li>
+          <li><a href="reports.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg><span>Reports</span></a></li>
+          <li><a href="settings.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <button class="btn sidebar-add btn-block" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg>New transaction</button>
+    <p class="sidebar-tip">Tip: press <kbd>N</kbd> anywhere to add a transaction.</p>
+    <div class="user-card">
+      <div class="avatar" data-avatar></div>
+      <div class="who"><strong data-user-name>…</strong><span data-user-email></span></div>
+      <button class="icon-btn" id="logout" type="button" aria-label="Log out" title="Log out"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-logout"/></svg></button>
+    </div>
+  </aside>
+  <div class="nav-scrim" id="nav-scrim"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="page-title">Your money at a glance</h1>
+        <p class="sub" id="page-sub"><span id="greeting">Welcome back</span>, <span data-user-first></span>.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg><span class="btn-label">New transaction</span></button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <section class="dash-hero" aria-labelledby="balance-label">
+        <div class="balance-card">
+          <div>
+            <p class="label" id="balance-label">Total balance</p>
+            <p class="balance-big" id="balance">—</p>
+            <p class="balance-change" id="balance-change"></p>
+          </div>
+          <ul class="kpi-list">
+            <li><span>Income this month</span><b id="kpi-income">—</b></li>
+            <li><span>Spent this month</span><b><span id="kpi-expense">—</span><span class="delta" id="kpi-expense-delta"></span></b></li>
+            <li><span>Saved this month</span><b id="kpi-net">—</b></li>
+            <li><span>Savings rate</span><b id="kpi-rate">—</b></li>
+          </ul>
+        </div>
+        <div class="hero-chart">
+          <div class="panel-head">
+            <h2>Balance over the last 6 months</h2>
+            <p id="balance-range"></p>
+          </div>
+          <div class="fig" id="balance-chart"></div>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <div class="dash-col">
+          <section class="panel" aria-labelledby="flow-title">
+            <div class="panel-head">
+              <h2 id="flow-title">Income and spending by month</h2>
+              <ul class="legend"><li><i class="sw income"></i>Income</li><li><i class="sw expense"></i>Spent</li></ul>
+            </div>
+            <div class="fig" id="flow-chart"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="recent-title">
+            <div class="panel-head">
+              <h2 id="recent-title">Recent transactions</h2>
+              <a class="panel-link" href="transactions.html">See all <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="tx-list" id="recent-list"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="goals-title">
+            <div class="panel-head">
+              <h2 id="goals-title">Savings goals</h2>
+              <a class="panel-link" href="goals.html">Open <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div id="goal-list"></div>
+          </section>
+        </div>
+
+        <div class="dash-col">
+          <div class="insight" id="insight" aria-live="polite"></div>
+
+          <section class="panel" aria-labelledby="cat-title">
+            <div class="panel-head">
+              <h2 id="cat-title">Where your money went</h2>
+              <p id="cat-month"></p>
+            </div>
+            <ul class="hbars" id="cat-bars"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="budget-title">
+            <div class="panel-head">
+              <h2 id="budget-title">Budgets this month</h2>
+              <a class="panel-link" href="budgets.html">Manage <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="meter-list" id="budget-meters"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="fx-title">
+            <div class="panel-head">
+              <h2 id="fx-title">Currency converter</h2>
+              <button class="icon-btn" type="button" id="fx-refresh" aria-label="Refresh rates" title="Refresh rates"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh"/></svg></button>
+            </div>
+            <form class="converter" id="fx-form">
+              <div class="field fx-amount">
+                <label for="fx-amount">Amount</label>
+                <input class="input" id="fx-amount" name="amount" type="number" min="0" step="0.01" value="100">
+              </div>
+              <div class="field">
+                <label for="fx-from">From</label>
+                <select class="select" id="fx-from" name="from"></select>
+              </div>
+              <button class="icon-btn swap" type="button" id="fx-swap" aria-label="Swap currencies"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-swap"/></svg></button>
+              <div class="field">
+                <label for="fx-to">To</label>
+                <select class="select" id="fx-to" name="to"></select>
+              </div>
+            </form>
+            <div>
+              <output class="converter-result" id="fx-result" for="fx-amount fx-from fx-to">—</output>
+              <p class="converter-meta" id="fx-meta">Loading exchange rates…</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / edit transaction (shared by every page) -->
+  <dialog class="dialog" id="tx-dialog" aria-labelledby="tx-dialog-title">
+    <form id="tx-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tx-dialog-title">New transaction</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-close"/></svg></button>
+      </div>
+      <fieldset class="segmented full">
+        <legend class="visually-hidden">Type</legend>
+        <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+        <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      </fieldset>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tx-amount">Amount</label>
+          <input class="input" id="tx-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="tx-date">Date</label>
+          <input class="input" id="tx-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tx-category">Category</label>
+          <select class="select" id="tx-category" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="tx-method">Paid with</label>
+          <select class="select" id="tx-method" name="method">
+            <option value="card">Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank transfer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="tx-note">Description</label>
+          <input class="input" id="tx-note" name="note" type="text" maxlength="80" placeholder="e.g. Weekly groceries" list="note-suggestions">
+          <datalist id="note-suggestions">
+            <option value="Groceries"><option value="Coffee"><option value="Rent"><option value="Salary"><option value="Bus ticket"><option value="Electricity bill">
+          </datalist>
+        </div>
+        <div class="field span-2">
+          <label for="tx-tags">Tags <span class="muted">(optional, separated by commas)</span></label>
+          <input class="input" id="tx-tags" name="tags" type="text" placeholder="e.g. university, friends">
+        </div>
+        <label class="check span-2"><input type="checkbox" name="recurring" id="tx-recurring"> Repeat every month (rent, salary, subscriptions)</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" id="tx-submit" value="save">Add transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>
