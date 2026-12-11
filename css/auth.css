@@ -1,0 +1,85 @@
+/* ==========================================================
+   auth.css — login and register pages (two-column split).
+   ========================================================== */
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+}
+
+.auth-side {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--brand);
+  color: #fff;
+  overflow: hidden;
+}
+.auth-side .logo { color: #fff; }
+.auth-side h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 600; max-width: 14ch; }
+.auth-side p { color: rgb(255 255 255 / .78); max-width: 40ch; margin-top: 14px; }
+
+/* A passbook page drawn with HTML + CSS */
+.passbook {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--lime);
+  color: #10201c;
+  box-shadow: 0 30px 60px rgb(0 0 0 / .25);
+  transform: rotate(-3deg);
+}
+.passbook::before {
+  content: '';
+  position: absolute; inset: 8px auto 8px -10px; width: 10px;
+  border-radius: 10px 0 0 10px; background: #c8ef7a;
+}
+.passbook h3 { font-size: 15px; font-family: var(--font-text); letter-spacing: 0; display: flex; justify-content: space-between; }
+.passbook table { margin-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.passbook td { padding: 7px 0; border-top: 1px solid rgb(0 70 60 / .18); }
+.passbook td:last-child { text-align: right; font-weight: 600; }
+.passbook .in { color: #0a7f53; }
+.passbook tfoot td { border-top: 2px solid #00463c; font-weight: 700; }
+
+.auth-main {
+  display: grid; place-items: center;
+  padding: clamp(24px, 5vw, 64px) max(16px, 5vw);
+  background: var(--bg);
+}
+.auth-card { width: min(100%, 440px); display: grid; gap: 22px; }
+.auth-card h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 600; }
+.auth-card .lead { color: var(--muted); margin-top: 8px; }
+.auth-form { display: grid; gap: 16px; }
+.auth-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; }
+.auth-row a, .auth-switch a { color: var(--income); font-weight: 600; }
+.auth-switch { text-align: center; color: var(--muted); }
+
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 48px; }
+.password-wrap .icon-btn { position: absolute; right: 2px; top: 2px; }
+
+.strength { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.strength meter { flex: 1; height: 8px; }
+.strength meter::-webkit-meter-bar { background: var(--surface-2); border: 0; border-radius: 4px; height: 8px; }
+.strength meter::-webkit-meter-optimum-value { background: var(--income); border-radius: 4px; }
+.strength meter::-webkit-meter-suboptimum-value { background: var(--warning); border-radius: 4px; }
+.strength meter::-webkit-meter-even-less-good-value { background: var(--expense); border-radius: 4px; }
+
+.form-alert { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--expense); font-size: 15px; }
+.form-alert:empty { display: none; }
+
+.btn.loading { pointer-events: none; opacity: .75; }
+.btn.loading::after { content: ''; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 860px) {
+  .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth-side { gap: 16px; padding-bottom: 28px; }
+  .auth-side .passbook, .auth-side p { display: none; }
+  .auth-side h2 { font-size: 26px; max-width: none; }
+}

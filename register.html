@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · Savely</title>
+  <meta name="claude:search" content="The Savely sign-up form: name, email, password with a strength meter, currency, starting balance and an option to load sample data. A split screen with a green brand panel and a bank-statement card.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#003128"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>Savely</a>
+      <div>
+        <h2>Know where every euro goes.</h2>
+        <p>Track spending, set monthly budgets and watch your savings goals fill up, all in one calm place.</p>
+      </div>
+      <figure class="passbook" aria-label="Example of a Savely statement">
+        <h3><span>December statement</span><span>EUR</span></h3>
+        <table>
+          <tbody>
+            <tr><td>01 Dec · Salary</td><td class="in">+1,450.00</td></tr>
+            <tr><td>02 Dec · Rent</td><td>−380.00</td></tr>
+            <tr><td>06 Dec · Groceries</td><td>−42.30</td></tr>
+            <tr><td>28 Dec · To savings</td><td>−120.00</td></tr>
+          </tbody>
+          <tfoot><tr><td>Kept this month</td><td>907.70</td></tr></tfoot>
+        </table>
+      </figure>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <div>
+          <h1>Create your account</h1>
+          <p class="lead">It takes a minute. Your data stays in this browser.</p>
+        </div>
+        <p class="form-alert" id="form-alert" role="alert"></p>
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" required maxlength="40" placeholder="e.g. Arta Krasniqi">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+              <button class="icon-btn" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="strength">
+              <meter id="strength-meter" min="0" max="4" low="2" high="3" optimum="4" value="0" aria-label="Password strength"></meter>
+              <span id="strength-label">At least 8 characters, with a letter and a number</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirm">Repeat password</label>
+            <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select class="select" id="currency" name="currency">
+                <option value="EUR" selected>Euro (€)</option>
+                <option value="USD">US dollar ($)</option>
+                <option value="GBP">British pound (£)</option>
+                <option value="CHF">Swiss franc</option>
+                <option value="ALL">Albanian lek</option>
+                <option value="MKD">Macedonian denar</option>
+                <option value="TRY">Turkish lira</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opening">Money you have now</label>
+              <input class="input" id="opening" name="opening" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="sample"> Fill my account with sample data to explore</label>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="terms" name="terms" required> I understand my data is stored only on this device</label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/pages/auth-page.js"></script>
+</body>
+</html>

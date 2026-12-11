@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savely · Budget and savings tracker</title>
+  <meta name="claude:search" content="Savely's home page: a personal budget and savings app that helps you track expenses, set monthly budgets and reach savings goals. A deep green hero with a product preview, a feature list, a savings calculator with a growth chart, questions and answers, and sign-up buttons.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save. Free, private and simple.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#003128"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>
+        Savely
+      </a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#calculator">Calculator</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+          <a class="btn btn-on-green-ghost" href="login.html">Log in</a>
+          <a class="btn btn-lime" href="register.html">Get started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-text">
+        <h1 id="hero-title">Track your spending, keep to a budget, save for what you want.</h1>
+        <div class="hero-side">
+          <p class="lead">Savely shows where your money goes each month, warns you before a budget runs out and tells you exactly how much to put aside for every goal.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lime btn-large" href="register.html">Create a free account</a>
+            <a class="btn btn-on-green-ghost btn-large" href="login.html#demo">Try the demo</a>
+          </div>
+          <p class="small-note">No bank connection. Your data stays on your device.</p>
+        </div>
+      </div>
+
+      <!-- Product preview drawn with HTML, CSS and SVG -->
+      <div class="wrap">
+        <figure class="preview" aria-label="Preview of the Savely dashboard">
+          <div class="preview-bar"><i></i><i></i><i></i><span>savely · dashboard</span></div>
+          <div class="preview-body">
+            <div class="pv-balance">
+              <p>Total balance</p>
+              <p class="pv-big">€2,486.40</p>
+              <p class="pv-up">▲ €312.10 in the last 30 days</p>
+              <dl>
+                <div><dt>Income</dt><dd>€1,450.00</dd></div>
+                <div><dt>Spent</dt><dd>€1,018.65</dd></div>
+                <div><dt>Savings rate</dt><dd>30%</dd></div>
+              </dl>
+            </div>
+            <div class="pv-chart">
+              <p class="pv-title">Balance over the last 6 months</p>
+              <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pvFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9e3a3"/><stop offset="1" stop-color="#b9e3a3" stop-opacity=".1"/></linearGradient>
+                </defs>
+                <g stroke="#dce4e0"><line x1="0" x2="600" y1="40" y2="40"/><line x1="0" x2="600" y1="100" y2="100"/><line x1="0" x2="600" y1="160" y2="160"/></g>
+                <path d="M0 180 L40 150 L80 162 L120 140 L160 146 L200 118 L240 128 L280 104 L320 112 L360 86 L400 96 L440 74 L480 82 L520 58 L560 64 L600 40 L600 220 L0 220Z" fill="url(#pvFill)"/>
+                <path d="M0 180 L40 150 L80 162 L120 140 L160 146 L200 118 L240 128 L280 104 L320 112 L360 86 L400 96 L440 74 L480 82 L520 58 L560 64 L600 40" fill="none" stroke="#00463c" stroke-width="3" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <div class="pv-budgets">
+              <p class="pv-title">Budgets this month</p>
+              <ul>
+                <li><span>Groceries</span><span>€214 of €260</span><i style="--w:82%;--c:#b86e00"></i></li>
+                <li><span>Eating out</span><span>€61 of €90</span><i style="--w:68%"></i></li>
+                <li><span>Transport</span><span>€20 of €60</span><i style="--w:33%"></i></li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="band" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="features-title">Everything you need to stay on top of your money</h2>
+          <p>Built for students and young professionals who want a clear picture without spreadsheets.</p>
+        </div>
+        <ul class="features">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg>
+            <h3>Every transaction in one list</h3>
+            <p>Add income and expenses in seconds, tag them, repeat rent and salary every month, and search or filter your whole history.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg>
+            <h3>Budgets that warn you early</h3>
+            <p>Set a limit per category. Savely shows what is left, a daily allowance and where you will end the month at your current pace.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg>
+            <h3>Goals with a plan</h3>
+            <p>Pick a target and a date. Savely works out how much to save each month and celebrates when you get there.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg>
+            <h3>Reports you can read</h3>
+            <p>See income against spending by month, your biggest expenses and a calendar of daily spending. Print it or export to CSV.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-swap"/></svg>
+            <h3>Live exchange rates</h3>
+            <p>Convert between euros, dollars, pounds, francs and more with daily rates from the European Central Bank.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg>
+            <h3>Private by design</h3>
+            <p>Each person gets their own account, and everything is stored in your browser. Download a backup whenever you like.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="band band-tint" id="how" aria-labelledby="how-title">
+      <div class="wrap how">
+        <div class="section-head">
+          <h2 id="how-title">Three habits, five minutes a week</h2>
+          <p>You do not need to be good with numbers. Savely does the maths.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <span class="chip">+ €1,450 Salary</span>
+              <span class="chip out">− €42.30 Groceries</span>
+              <span class="chip out">− €3.50 Coffee</span>
+            </div>
+            <h3>Write it down</h3>
+            <p>Add what you earn and spend. Press <kbd>N</kbd> anywhere in the app for a new transaction.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <span class="mini-meter"><i style="width:55%"></i></span>
+              <span class="mini-meter"><i style="width:82%;background:#b86e00"></i></span>
+              <span class="mini-meter"><i style="width:30%"></i></span>
+            </div>
+            <h3>Give it a limit</h3>
+            <p>Choose monthly budgets, or let Savely suggest them from your last three months.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="mini-ring"><circle cx="32" cy="32" r="26" fill="none" stroke="#dce4e0" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#00463c" stroke-width="8" stroke-dasharray="163" stroke-dashoffset="50" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg>
+              <span class="ring-label">€410 of €950<br><small>New laptop</small></span>
+            </div>
+            <h3>Pay yourself first</h3>
+            <p>Move money into your goals at the start of the month and watch them fill up.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Savings calculator ===== -->
+    <section class="band" id="calculator" aria-labelledby="calc-title">
+      <div class="wrap calc">
+        <div class="calc-controls">
+          <h2 id="calc-title">How much could you save?</h2>
+          <p class="muted">Move the sliders. Interest is added monthly.</p>
+          <form id="calc-form" class="calc-form">
+            <div class="field">
+              <label for="calc-monthly">Saved every month <output id="out-monthly" for="calc-monthly">€100</output></label>
+              <input type="range" id="calc-monthly" name="monthly" min="10" max="1000" step="10" value="100">
+            </div>
+            <div class="field">
+              <label for="calc-years">For <output id="out-years" for="calc-years">5 years</output></label>
+              <input type="range" id="calc-years" name="years" min="1" max="30" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="calc-rate">Yearly interest <output id="out-rate" for="calc-rate">3%</output></label>
+              <input type="range" id="calc-rate" name="rate" min="0" max="8" step="0.5" value="3">
+            </div>
+          </form>
+          <dl class="calc-result">
+            <div><dt>You would have</dt><dd id="calc-total">€6,465</dd></div>
+            <div><dt>You put in</dt><dd id="calc-in">€6,000</dd></div>
+            <div><dt>Interest earned</dt><dd id="calc-interest">€465</dd></div>
+          </dl>
+        </div>
+        <figure class="calc-chart">
+          <div class="fig" id="calc-fig"></div>
+          <figcaption class="legend-row"><span><i class="sw-in"></i>What you put in</span><span><i class="sw-int"></i>Interest</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="band band-tint" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div class="section-head">
+          <h2 id="faq-title">Questions</h2>
+          <p>Something else on your mind? Write to <a href="mailto:hello@savely.app">hello@savely.app</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Is Savely free?</summary>
+            <p>Yes. Every feature is free to use, with no adverts and no premium plan.</p>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>In your browser's local storage on this device. Nothing is sent to a server, so nobody else can see it. Use <em>Settings → Download backup</em> to keep a copy or to move to another computer.</p>
+          </details>
+          <details>
+            <summary>Can more than one person use it?</summary>
+            <p>Yes. Every person creates their own account with an email and password, and each account has its own transactions, budgets and goals.</p>
+          </details>
+          <details>
+            <summary>Do I have to connect my bank?</summary>
+            <p>No. You add transactions yourself, or import a CSV file exported from your bank.</p>
+          </details>
+          <details>
+            <summary>Which currencies are supported?</summary>
+            <p>Euro, US dollar, British pound, Swiss franc, Albanian lek, Macedonian denar and Turkish lira for your account, plus more in the converter.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Call to action ===== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <h2 id="cta-title">Your next euro already has a plan.</h2>
+        <div class="hero-cta">
+          <a class="btn btn-lime btn-large" href="register.html">Create a free account</a>
+          <a class="btn btn-on-green-ghost btn-large" href="login.html">Log in</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="logo" href="#top">Savely</a>
+        <p>Track expenses, manage your budget and save.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#calculator">Savings calculator</a></li>
+          <li><a href="register.html">Create account</a></li>
+          <li><a href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h3>Contact</h3>
+        <a href="mailto:hello@savely.app">hello@savely.app</a><br>
+        Prishtina, Kosovo
+      </address>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; <span id="year">2026</span> Savely. A student project for the course Programming in the World Wide Web.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/landing.js"></script>
+</body>
+</html>

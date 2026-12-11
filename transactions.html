@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · Savely</title>
+  <meta name="claude:search" content="Savely transactions: a searchable, sortable table of every income and expense with filters by type, category, payment method and date, bulk delete, pagination, and CSV import and export. Like a bank statement you can edit.">
+  <meta name="description" content="Savely helps you track expenses, manage your budget and save.">
+  <meta name="theme-color" content="#00463c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page paints (prevents a white flash in dark mode) -->
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('savely:theme')); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="logo" href="dashboard.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#00463c"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>Savely</a>
+    <nav>
+      <ul class="nav">
+          <li><a href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-home"/></svg><span>Dashboard</span></a></li>
+          <li><a href="transactions.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg><span>Transactions</span></a></li>
+          <li><a href="budgets.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg><span>Budgets</span></a></li>
+          <li><a href="goals.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg><span>Goals</span></a></li>
+          <li><a href="reports.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg><span>Reports</span></a></li>
+          <li><a href="settings.html"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <button class="btn sidebar-add btn-block" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg>New transaction</button>
+    <p class="sidebar-tip">Tip: press <kbd>N</kbd> anywhere to add a transaction.</p>
+    <div class="user-card">
+      <div class="avatar" data-avatar></div>
+      <div class="who"><strong data-user-name>…</strong><span data-user-email></span></div>
+      <button class="icon-btn" id="logout" type="button" aria-label="Log out" title="Log out"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-logout"/></svg></button>
+    </div>
+  </aside>
+  <div class="nav-scrim" id="nav-scrim"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="page-title">Transactions</h1>
+        <p class="sub" id="page-sub"><span id="tx-count">All your income and spending in one place.</span></p>
+      </div>
+      <div class="topbar-actions">
+        <label class="btn btn-ghost" for="csv-input" title="Import a CSV file"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-upload"/></svg><span class="btn-label">Import</span></label>
+        <input class="visually-hidden" type="file" id="csv-input" accept=".csv,text/csv">
+        <button class="btn btn-ghost" type="button" id="csv-export"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"/></svg><span class="btn-label">Export CSV</span></button>
+        <button class="btn btn-primary" type="button" data-action="new-transaction"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plus"/></svg><span class="btn-label">New transaction</span></button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <section class="panel" aria-label="Filter transactions">
+        <form class="toolbar" id="filters" role="search">
+          <div class="field search">
+            <label for="f-search">Search</label>
+            <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-search"/></svg><input class="input" type="search" id="f-search" name="search" placeholder="Description, category or tag"></div>
+          </div>
+          <div class="field">
+            <label for="f-type">Type</label>
+            <select class="select" id="f-type" name="type">
+              <option value="all">All</option>
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-category">Category</label>
+            <select class="select" id="f-category" name="category"><option value="all">All categories</option></select>
+          </div>
+          <div class="field">
+            <label for="f-method">Paid with</label>
+            <select class="select" id="f-method" name="method">
+              <option value="all">Any</option>
+              <option value="card">Card</option>
+              <option value="cash">Cash</option>
+              <option value="bank">Bank transfer</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-from">From</label>
+            <input class="input" type="date" id="f-from" name="from">
+          </div>
+          <div class="field">
+            <label for="f-to">To</label>
+            <input class="input" type="date" id="f-to" name="to">
+          </div>
+          <button class="btn btn-ghost" type="reset">Clear</button>
+        </form>
+      </section>
+
+      <div class="summary-strip" id="summary" aria-live="polite"></div>
+
+      <div class="bulk-bar" id="bulk" hidden>
+        <span id="bulk-count"></span>
+        <button class="btn btn-danger btn-small" type="button" id="bulk-delete"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-trash"/></svg>Delete selected</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table stack" id="tx-table">
+          <caption class="visually-hidden">Transactions matching the filters</caption>
+          <thead>
+            <tr>
+              <th class="col-check" scope="col"><input type="checkbox" id="select-all" aria-label="Select all on this page"></th>
+              <th scope="col" data-sort="date"><button class="sort-btn" type="button">Date <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-down"/></svg></button></th>
+              <th scope="col" data-sort="note"><button class="sort-btn" type="button">Description <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-down"/></svg></button></th>
+              <th scope="col" data-sort="category"><button class="sort-btn" type="button">Category <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-down"/></svg></button></th>
+              <th scope="col">Paid with</th>
+              <th scope="col" class="col-amount" data-sort="amount"><button class="sort-btn" type="button">Amount <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-down"/></svg></button></th>
+              <th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="tx-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="5" id="foot-label">Total</th>
+              <td class="col-amount" id="foot-total"></td>
+              <td class="hide-sm"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <nav class="pagination" aria-label="Pages">
+        <p id="page-info"></p>
+        <div class="pages" id="pages"></div>
+        <label class="check">Rows
+          <select class="select" id="page-size" style="width:auto;min-height:36px">
+            <option>10</option><option selected>15</option><option>25</option><option>50</option>
+          </select>
+        </label>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Add / edit transaction (shared by every page) -->
+  <dialog class="dialog" id="tx-dialog" aria-labelledby="tx-dialog-title">
+    <form id="tx-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tx-dialog-title">New transaction</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-close"/></svg></button>
+      </div>
+      <fieldset class="segmented full">
+        <legend class="visually-hidden">Type</legend>
+        <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+        <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      </fieldset>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tx-amount">Amount</label>
+          <input class="input" id="tx-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="tx-date">Date</label>
+          <input class="input" id="tx-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tx-category">Category</label>
+          <select class="select" id="tx-category" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="tx-method">Paid with</label>
+          <select class="select" id="tx-method" name="method">
+            <option value="card">Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank transfer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="tx-note">Description</label>
+          <input class="input" id="tx-note" name="note" type="text" maxlength="80" placeholder="e.g. Weekly groceries" list="note-suggestions">
+          <datalist id="note-suggestions">
+            <option value="Groceries"><option value="Coffee"><option value="Rent"><option value="Salary"><option value="Bus ticket"><option value="Electricity bill">
+          </datalist>
+        </div>
+        <div class="field span-2">
+          <label for="tx-tags">Tags <span class="muted">(optional, separated by commas)</span></label>
+          <input class="input" id="tx-tags" name="tags" type="text" placeholder="e.g. university, friends">
+        </div>
+        <label class="check span-2"><input type="checkbox" name="recurring" id="tx-recurring"> Repeat every month (rent, salary, subscriptions)</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" id="tx-submit" value="save">Add transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/pages/transactions.js"></script>
+</body>
+</html>
