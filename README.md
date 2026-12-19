@@ -1,31 +1,28 @@
 # Savely: track expenses, manage your budget and save
 
 Savely is a personal finance web app made for the course **Programming in the World Wide Web**.
-It uses only **HTML, CSS, JavaScript and a little React**. There is no back end: every user account and all data are stored in the browser with the Web Storage API.
+It uses **HTML, CSS, JavaScript and React**. There is no back end: every user account and all data are stored in the browser with the Web Storage API.
 
 ---
 
 ## How to run it
 
-The JavaScript uses **ES modules** (`<script type="module">`). Browsers block modules on `file://`, so the site must be opened through a local web server (see Chapter 10.2 of the book).
+Install Node.js, then run these commands from the project folder:
 
-**Option A: VS Code (easiest)**
-1. Open the `savely` folder in Visual Studio Code.
-2. Install the **Live Server** extension.
-3. Right-click `index.html` → **Open with Live Server**.
+```bash
+npm install
+npm run dev
+```
 
-**Option B: Python**
-```bash
-cd savely
-```
-```bash
-python -m http.server 8000
-```
-Then open <http://localhost:8000> in your browser.
+Open the URL printed by Vite (normally <http://localhost:5173/>). On Windows PowerShell systems that block `npm.ps1`, use `npm.cmd install` and `npm.cmd run dev` instead.
+
+To make the production site, run `npm run build`. Vite writes all nine HTML pages and their assets to `dist/`. Use `npm run preview` to inspect that build locally.
 
 **Demo account:** on the login page press **Explore the demo account**. It creates a user with six months of sample data. You can also log in with `demo@savely.app` / `demo1234` once it exists.
 
-Everything works offline. React, Babel and the fonts are stored in `/vendor` and `/assets/fonts`. The only feature that needs the internet is the live exchange rates; without them the converter uses approximate rates.
+After dependencies are installed, the app works offline except for live exchange rates; without them the converter uses approximate rates. Fonts and icons are stored in `public/assets/`.
+
+The Goals and Transactions pages use the `src/` React structure. Vite transforms their JSX during development and bundles it for production. No separate JSX build command is needed.
 
 ---
 
@@ -36,7 +33,7 @@ Everything works offline. React, Babel and the fonts are stored in `/vendor` and
 | **Home** (`index.html`) | Landing page with a product preview, features, a savings calculator with a growth chart, questions and answers (`<details>`), and a footer |
 | **Register / Log in** | Several users, each with their own data. Passwords are hashed (SHA-256 + salt). Includes a password strength meter, "keep me logged in", show/hide password and a demo account |
 | **Dashboard** | Total balance, this month's income, spending and savings rate, a 6-month balance chart, income vs spending bars, spending by category, budgets, goals, recent transactions, a smart insight and a live **currency converter** |
-| **Transactions** | Add, edit and delete income and expenses. Search, filter (type, category, payment method, dates), sort by column, paginate, select several rows and delete them, undo, monthly recurring transactions, tags, and **CSV import/export** |
+| **Transactions** (React) | Add, edit and delete income and expenses. Search, filter (type, category, payment method, dates), sort by column, paginate, select several rows and delete them, undo, monthly recurring transactions, tags, and **CSV import/export** |
 | **Budgets** | A monthly limit per category with progress bars, a daily allowance, an end-of-month forecast, budgets suggested from your average spending, and a **50/30/20 planner** |
 | **Goals** (React) | Savings goals with a target and date, progress rings, how much to save each month, add or withdraw money (optionally recorded as a transaction), filters, sorting and a small celebration when a goal is reached |
 | **Reports** | Period totals, income vs spending, a category donut chart, a daily spending heat-map calendar, biggest expenses, a monthly summary table and print styles |
@@ -49,7 +46,7 @@ Other details: a keyboard shortcut (**N** = new transaction), toasts with **Undo
 ## Where each chapter of the book is used
 
 ### Chapters 1–2: The web, HTTP, servers
-- The app runs from a web server (Live Server / `http.server`) because ES modules must be served over HTTP.
+- Vite serves the app over HTTP during development because ES modules must be served over HTTP.
 - `js/currency.js` makes real **HTTP GET** requests to an external API and checks `response.ok` / status codes.
 - URLs with query strings: `login.html?next=budgets.html`, and transaction filters are saved in the URL (`transactions.html?category=dining`).
 
@@ -83,22 +80,23 @@ Other details: a keyboard shortcut (**N** = new transaction), toasts with **Undo
 
 ### Chapter 9: DOM, events, forms, regular expressions
 - DOM selection and changes (`querySelector`, `textContent`, `innerHTML` with escaping, `classList`, `dataset`, `createElement`).
-- Events: `click`, `input`, `change`, `submit`, `keydown`, `pointerenter/leave/move`, `dblclick`, and **event delegation** (one listener for the whole transaction table).
+- Events: `click`, `input`, `change`, `submit`, `keydown`, `pointerenter/leave/move`, and `dblclick`. The React Transactions page uses component event handlers.
 - Forms in JavaScript: `form.elements`, `FormData`, `e.submitter`, `setCustomValidity`.
 - **Regular expressions** (`js/validation.js`): name, email, amount, password, colour, plus CSV parsing and date checks.
 
 ### Chapter 10: Advanced JavaScript
 - Array functions: `map`, `filter`, `reduce`, `sort`, `find`, `some`, `flatMap`, `at`.
 - **Classes**: `DataStore extends EventTarget` with private fields (`#data`) and `CustomEvent`; `AuthError extends Error`.
-- **ES modules** with `import`/`export` across 12 files.
+- **ES modules** with `import`/`export` across the page scripts and React components.
 - **Async code**: Promises, `async/await`, `try/catch/finally`, `AbortController` timeouts, and wrapping `FileReader` in a Promise.
 - **Browser APIs**: `localStorage`/`sessionStorage`, Web Crypto (`crypto.subtle.digest`), `FileReader`, `Blob` + `URL.createObjectURL` (downloads), `ResizeObserver`, `IntersectionObserver`, `history.replaceState`, `URLSearchParams`, `Intl.NumberFormat` and the `storage` event.
 - **External API**: Frankfurter exchange rates (European Central Bank), cached for 12 hours, with an offline fallback.
 
 ### Chapter 11: React
-- `js/react/goals.jsx` builds the whole Goals page with **function components and JSX**.
+- `goals.html` and `transactions.html` are entry pages; their visible content is rendered by **React** from `src/features/goals/` and `src/features/transactions/`.
+- `src/components/` contains the shared React shell, sidebar, transaction dialog, toasts and confirmations. `src/app.jsx` and `src/main.jsx` provide a common entry point.
 - **Props** (`GoalCard`, `ProgressRing`, `Summary`), **state** (`useState`), **lifecycle** (`useEffect` subscribes to the data store and cleans up), `useMemo`, `useRef`, controlled form inputs, lifting state up, lists with `key`, and conditional rendering.
-- React 18 and Babel are loaded as UMD scripts. The JSX file is a module, so it imports the same `ui.js`, `utils.js` and `validation.js` as the rest of the app.
+- React 18 and ReactDOM are installed through npm. Vite compiles the JSX files and bundles the shared JavaScript modules for the production site.
 
 ---
 
@@ -110,7 +108,7 @@ savely/
 ├── login.html            Log in
 ├── register.html         Create account
 ├── dashboard.html        Overview
-├── transactions.html     All transactions
+├── transactions.html     All transactions (React)
 ├── budgets.html          Monthly budgets
 ├── goals.html            Savings goals (React)
 ├── reports.html          Reports
@@ -130,14 +128,27 @@ savely/
 │   ├── charts.js         SVG charts (area, bars, donut, calendar)
 │   ├── currency.js       Exchange-rate API
 │   ├── ui.js             Shared shell: sidebar, theme, dialogs, toasts
-│   ├── pages/            One script per page
-│   └── react/goals.jsx   React Goals page
-├── assets/
-│   ├── fonts/            Inter and Inter Tight (woff2)
-│   └── img/              Logo and icon sprite
-└── vendor/               React 18, ReactDOM, Babel standalone
+│   └── pages/            Scripts for the non-React pages
+├── src/                 React source
+│   ├── components/      Shared UI components
+│   ├── config/          App and page configuration
+│   ├── constants/       Goal constants
+│   ├── features/        Goals and Transactions components
+│   ├── hooks/           React data-store hook
+│   ├── lib/             Goal calculations and CSV helpers
+│   ├── lotties/         Reserved for animations
+│   ├── providers/       React app context
+│   ├── routes/          Page component selection
+│   ├── stores/          DataStore entry
+│   ├── styles/          Reserved for React-only CSS
+│   ├── app.jsx          Page rendering
+│   └── main.jsx         React entry point
+├── public/
+│   └── assets/          Fonts, logo and icon sprite
+├── package.json          Dependencies and npm scripts
+└── vite.config.js        Multi-page Vite build
 ```
 
 ## Notes and limits
 - Because this is a front-end-only project, accounts exist only in the browser where they were created. A real product would keep users and passwords on a server.
-- In-browser Babel prints a console warning that it is meant for development. That is expected for a project without a build step (see Chapter 11.4).
+- Vite transforms JSX in development and writes the production build to `dist/`.
