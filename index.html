@@ -20,8 +20,7 @@
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a class="logo" href="index.html">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#003128"/><circle cx="32" cy="27" r="13" fill="#c8ef7a"/><path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/></svg>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo-mark.svg" alt="Savely logo" width="32" height="32">
         Savely
       </a>
       <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
@@ -107,38 +106,57 @@
           <h2 id="features-title">Everything you need to stay on top of your money</h2>
           <p>Built for students and young professionals who want a clear picture without spreadsheets.</p>
         </div>
-        <ul class="features">
-          <li>
+        <!-- Search and filter over the six feature cards (handled in js/pages/landing.js) -->
+        <div class="feature-tools">
+          <label class="feature-search" for="feature-search">
+            <span class="visually-hidden">Search features</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-search"/></svg>
+            <input type="search" id="feature-search" placeholder="Search features, e.g. budget" autocomplete="off" maxlength="40">
+          </label>
+          <div class="feature-filters" role="group" aria-label="Filter features">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="track" aria-pressed="false">Tracking</button>
+            <button type="button" data-filter="plan" aria-pressed="false">Planning</button>
+            <button type="button" data-filter="extra" aria-pressed="false">Extras</button>
+          </div>
+        </div>
+        <p class="feature-count" id="feature-count" aria-live="polite">Showing 6 of 6 features</p>
+        <ul class="features" id="feature-list">
+          <li data-group="track" data-keywords="transactions income expenses csv tags search filter history recurring">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg>
             <h3>Every transaction in one list</h3>
             <p>Add income and expenses in seconds, tag them, repeat rent and salary every month, and search or filter your whole history.</p>
           </li>
-          <li>
+          <li data-group="plan" data-keywords="budget limit category allowance forecast">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-wallet"/></svg>
             <h3>Budgets that warn you early</h3>
             <p>Set a limit per category. Savely shows what is left, a daily allowance and where you will end the month at your current pace.</p>
           </li>
-          <li>
+          <li data-group="plan" data-keywords="goals savings target date">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-target"/></svg>
             <h3>Goals with a plan</h3>
             <p>Pick a target and a date. Savely works out how much to save each month and celebrates when you get there.</p>
           </li>
-          <li>
+          <li data-group="track" data-keywords="reports charts print csv calendar">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chart"/></svg>
             <h3>Reports you can read</h3>
             <p>See income against spending by month, your biggest expenses and a calendar of daily spending. Print it or export to CSV.</p>
           </li>
-          <li>
+          <li data-group="extra" data-keywords="currency converter exchange euro dollar api">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-swap"/></svg>
             <h3>Live exchange rates</h3>
             <p>Convert between euros, dollars, pounds, francs and more with daily rates from the European Central Bank.</p>
           </li>
-          <li>
+          <li data-group="extra" data-keywords="privacy account backup browser storage security">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-settings"/></svg>
             <h3>Private by design</h3>
             <p>Each person gets their own account, and everything is stored in your browser. Download a backup whenever you like.</p>
           </li>
         </ul>
+        <div class="feature-empty" id="feature-empty" hidden>
+          <p id="feature-empty-text">No feature matches your search.</p>
+          <button class="btn btn-ghost btn-small" type="button" id="feature-clear">Clear search</button>
+        </div>
       </div>
     </section>
 
@@ -260,7 +278,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <a class="logo" href="#top">Savely</a>
+        <a class="logo" href="#top"><img class="logo-img" src="assets/img/logo-mark.svg" alt="Savely logo" width="32" height="32">Savely</a>
         <p>Track expenses, manage your budget and save.</p>
       </div>
       <nav aria-label="Footer">

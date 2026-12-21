@@ -73,6 +73,18 @@ if (loginForm) {
 }
 
 /* ---------- Register ---------- */
+// After a successful sign-up the form is replaced by a clear confirmation
+// that explains the account only exists in this browser (local demo).
+function showRegisterSuccess(name) {
+  const card = $('.auth-card');
+  [card.firstElementChild, alertBox, registerForm, $('.auth-switch')].forEach(el => { el.hidden = true; });
+  $('#success-text').textContent = `Welcome, ${name}. Your account was created on this device only.`;
+  const panel = $('#register-success');
+  panel.hidden = false;
+  panel.focus();
+  document.title = 'Account created · Savely';
+}
+
 const registerForm = $('#register-form');
 if (registerForm) {
   const rules = {
@@ -106,7 +118,7 @@ if (registerForm) {
       const updated = updateUser(user.id, { settings: { openingBalance: Number(f.opening.value) || 0 } });
       await login(f.email.value, f.password.value, true);
       if (f.sample.checked) new DataStore(updated).replaceAll(buildDemoData());
-      location.href = 'dashboard.html';
+      showRegisterSuccess(user.name);
     } catch (err) {
       if (err instanceof AuthError) setFieldError(f[err.field], err.message);
       else alertBox.textContent = 'Your account could not be created. Please try again.';

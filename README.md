@@ -3,6 +3,46 @@
 Savely is a personal finance web app made for the course **Programming in the World Wide Web**.
 It uses **HTML, CSS, JavaScript and React**. There is no back end: every user account and all data are stored in the browser with the Web Storage API.
 
+**Live site:** <https://savely-three.vercel.app/>  
+**Repository:** <https://github.com/gjergjquni/Savely>
+
+---
+
+## Authors
+
+| Name | GitHub |
+|---|---|
+| Gjergj Çuni | [@gjergjquni](https://github.com/gjergjquni) |
+| Jeta Krasniqi | [@Jeta-Krasniqi](https://github.com/Jeta-Krasniqi) |
+| Ledion Rrahimi | [@ledionrrahimi22](https://github.com/ledionrrahimi22) |
+
+Course: **Programming in the World Wide Web**. Project name: **Savely** (expense, budget and savings tracker).
+
+## Who did what
+
+| Member | Main work |
+|---|---|
+| **Gjergj Çuni** | Project idea and design; HTML pages (home, login, register, dashboard, budgets, reports, settings); CSS (variables, dark mode, layout, responsive phone layout); JavaScript data layer (`store.js`, `auth.js`, `validation.js`, `charts.js`, `currency.js`); the English / Albanian language switch; deployment on Vercel |
+| **Ledion Rrahimi** | Vite set-up (`package.json`, `vite.config.js`, multi-page build); moving the fonts and icons to `public/`; the React structure in `src/` and the React **Transactions** and **Goals** pages with their components |
+| **Jeta Krasniqi** | Transactions page layout: filter labels and dates that stay fully visible on every screen size; testing the pages |
+
+The full history of who changed what is in the [commit list](https://github.com/gjergjquni/Savely/commits/main).
+
+## Sources
+
+- R. Connolly and R. Hoar, *Fundamentals of Web Development* (chapters 1–11), the course book. The section "Where each chapter of the book is used" below maps every chapter to the code.
+- [MDN Web Docs](https://developer.mozilla.org/) for HTML elements, CSS properties and browser APIs (Web Storage, Web Crypto, MutationObserver, Intl).
+- [React documentation](https://react.dev/) and [Vite documentation](https://vite.dev/).
+- [Frankfurter API](https://frankfurter.dev/) for the European Central Bank exchange rates used by the currency converter.
+- [Inter / Inter Tight](https://rsms.me/inter/) fonts (SIL Open Font License), stored in `public/assets/fonts/`.
+- The QR code on the home page was generated with the [`qrcode`](https://www.npmjs.com/package/qrcode) npm package.
+- All other code, icons, illustrations and demo data were written for this project.
+
+## Use of AI
+
+We used an AI assistant (**Claude**, by Anthropic) as a helper while building the project: to suggest code, find bugs, write CSS for the phone layout, prepare the Albanian translations and draft parts of this README.
+Every suggestion was read, tested in the browser and changed where needed by the team. We can explain each part of the code; the decisions about features, design and structure were ours.
+
 ---
 
 ## How to run it
@@ -30,7 +70,7 @@ The Goals and Transactions pages use the `src/` React structure. Vite transforms
 
 | Page | What it does |
 |---|---|
-| **Home** (`index.html`) | Landing page with a product preview, features, a savings calculator with a growth chart, questions and answers (`<details>`), and a footer |
+| **Home** (`index.html`) | Landing page with a product preview, features with **search and filter**, a QR code to open the site on a phone, a savings calculator with a growth chart, questions and answers (`<details>`), and a footer |
 | **Register / Log in** | Several users, each with their own data. Passwords are hashed (SHA-256 + salt). Includes a password strength meter, "keep me logged in", show/hide password and a demo account |
 | **Dashboard** | Total balance, this month's income, spending and savings rate, a 6-month balance chart, income vs spending bars, spending by category, budgets, goals, recent transactions, a smart insight and a live **currency converter** |
 | **Transactions** (React) | Add, edit and delete income and expenses. Search, filter (type, category, payment method, dates), sort by column, paginate, select several rows and delete them, undo, monthly recurring transactions, tags, and **CSV import/export** |
@@ -39,7 +79,7 @@ The Goals and Transactions pages use the `src/` React structure. Vite transforms
 | **Reports** | Period totals, income vs spending, a category donut chart, a daily spending heat-map calendar, biggest expenses, a monthly summary table and print styles |
 | **Settings** | Profile with photo upload, currency, starting balance, savings target, light/dark/system theme, custom categories with colours, change password, backup/restore (JSON), sample data, and account deletion |
 
-Other details: a keyboard shortcut (**N** = new transaction), toasts with **Undo**, accessible dialogs, a responsive layout (sidebar becomes a menu on phones, tables become cards), dark mode, and sync between browser tabs.
+Other details: an **English / Albanian (EN | SQ) language switch** on every page, a keyboard shortcut (**N** = new transaction), toasts with **Undo**, accessible dialogs, a responsive layout (sidebar becomes a menu on phones, tables become cards), dark mode, and sync between browser tabs.
 
 ---
 
@@ -82,7 +122,7 @@ Other details: a keyboard shortcut (**N** = new transaction), toasts with **Undo
 - DOM selection and changes (`querySelector`, `textContent`, `innerHTML` with escaping, `classList`, `dataset`, `createElement`).
 - Events: `click`, `input`, `change`, `submit`, `keydown`, `pointerenter/leave/move`, and `dblclick`. The React Transactions page uses component event handlers.
 - Forms in JavaScript: `form.elements`, `FormData`, `e.submitter`, `setCustomValidity`.
-- **Regular expressions** (`js/validation.js`): name, email, amount, password, colour, plus CSV parsing and date checks.
+- **Regular expressions** (`js/validation.js`): name, email, amount, password, colour, plus CSV parsing and date checks. The home page feature search builds a case-insensitive `RegExp` for each word (with special characters escaped), and `public/i18n.js` uses regular expressions to translate sentences that contain numbers.
 
 ### Chapter 10: Advanced JavaScript
 - Array functions: `map`, `filter`, `reduce`, `sort`, `find`, `some`, `flatMap`, `at`.
@@ -144,6 +184,7 @@ savely/
 │   ├── app.jsx          Page rendering
 │   └── main.jsx         React entry point
 ├── public/
+│   ├── i18n.js          English / Albanian translation (MutationObserver)
 │   └── assets/          Fonts, logo and icon sprite
 ├── package.json          Dependencies and npm scripts
 └── vite.config.js        Multi-page Vite build

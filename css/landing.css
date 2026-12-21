@@ -303,3 +303,39 @@ html { scroll-behavior: smooth; }
   .header-inner > .lang-switch { order: 2; margin-left: auto; }
   .header-inner > .nav-toggle { order: 3; margin-left: 4px; }
 }
+
+/* ==========================================================
+   Feature search + filter (home page)
+   ========================================================== */
+.feature-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.feature-search {
+  position: relative; display: flex; align-items: center;
+  flex: 1 1 260px; max-width: 380px;
+}
+.feature-search .icon { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.feature-search input {
+  width: 100%; height: 42px; padding: 0 14px 0 38px;
+  border: 1px solid var(--rule-strong, var(--rule)); border-radius: 999px;
+  background: var(--surface, #fff); color: inherit; font: inherit; font-size: 15px;
+}
+.feature-search input:focus-visible { outline: 2px solid var(--income); outline-offset: 1px; }
+.feature-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.feature-filters button {
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--rule-strong, var(--rule)); background: transparent;
+  color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.feature-filters button:hover { color: var(--ink); }
+.feature-filters button[aria-pressed="true"] { background: #00463c; border-color: #00463c; color: #fff; }
+.feature-filters button:focus-visible { outline: 2px solid var(--income); outline-offset: 2px; }
+.feature-count { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+/* When some cards are hidden, the nth-child borders no longer line up: use plain cards */
+.features.is-filtered li { padding-left: 0 !important; padding-right: 28px; border-left: 0 !important; }
+.feature-empty { display: grid; justify-items: start; gap: 12px; padding: 28px 0; color: var(--muted); }
+.feature-empty[hidden] { display: none; }
+@media (max-width: 600px) {
+  .feature-search { max-width: none; flex-basis: 100%; }
+  .feature-filters button { height: 34px; padding: 0 12px; font-size: 13px; }
+}
+.features li[hidden] { display: none; }

@@ -321,3 +321,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .sidebar::-webkit-scrollbar { 
 /* Login / register: top-right corner of the form side */
 .auth-main { position: relative; }
 .auth-main > .lang-switch { position: absolute; top: 18px; right: 18px; z-index: 2; }
+
+/* Logo image (an <img> with alt text) */
+.logo .logo-img { width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px; }

@@ -162,7 +162,23 @@
     '− €3.50 Coffee': '− €3.50 Kafe',
     'New laptop': 'Laptop i ri',
 
+    'Home': 'Kreu',
+    'Savely logo': 'Logoja e Savely',
+    'Search features': 'Kërko veçoritë',
+    'Search features, e.g. budget': 'Kërko veçoritë, p.sh. buxhet',
+    'Filter features': 'Filtro veçoritë',
+    'Tracking': 'Ndjekja',
+    'Planning': 'Planifikimi',
+    'Extras': 'Të tjera',
+    'No feature matches your search.': 'Asnjë veçori nuk përputhet me kërkimin.',
+    'Clear search': 'Pastro kërkimin',
+
     // ---- Login / register ----
+    'Account created · Savely': 'Llogaria u krijua · Savely',
+    'Your account is ready': 'Llogaria jote është gati',
+    'This is a local demo: there is no server. Your account and your data are saved only in this browser (localStorage).': 'Ky është një demo lokal: nuk ka server. Llogaria dhe të dhënat ruhen vetëm në këtë shfletues (localStorage).',
+    'Your password is not stored as plain text. It is hashed with SHA-256 and a salt.': 'Fjalëkalimi nuk ruhet si tekst i thjeshtë. Ruhet i koduar me SHA-256 dhe salt.',
+    'Another browser or computer will not see this account. Use Settings → Download backup to move your data.': 'Një shfletues ose kompjuter tjetër nuk e sheh këtë llogari. Përdor Cilësimet → Shkarko kopjen rezervë për t’i kaluar të dhënat.',
     'Know where every euro goes.': 'Dije ku shkon çdo euro.',
     'Track spending, set monthly budgets and watch your savings goals fill up, all in one calm place.': 'Ndiq shpenzimet, vendos buxhete mujore dhe shiko si mbushen qëllimet e kursimit, të gjitha në një vend të qetë.',
     'December statement': 'Pasqyra e dhjetorit',
@@ -656,6 +672,11 @@
     [/^You saved (.+) in (\d+) months?$/, function (m, a, n) { return 'Kurseve ' + a + ' në ' + n + ' ' + pl(n, 'muaj', 'muaj'); }],
     [/^(\S+ \d{4}) to (\S+ \d{4})$/, '$1 deri $2'],
     [/^(\d+) no-spend days?\. Busiest day: (.+) \((.+)\)\. Savings transfers are not counted\.$/, function (m, n, d, v) { return n + ' ' + pl(n, 'ditë', 'ditë') + ' pa shpenzime. Dita më e ngarkuar: ' + d + ' (' + v + '). Transfertat në kursime nuk llogariten.'; }],
+    [/^Income of (.+) added$/, 'U shtuan të ardhura prej $1'],
+    [/^Expense of (.+) added$/, 'U shtua shpenzim prej $1'],
+    [/^Showing (\d+) of (\d+) features$/, 'Po shfaqen $1 nga $2 veçori'],
+    [/^No feature matches “(.+)”\.$/, 'Asnjë veçori nuk përputhet me “$1”.'],
+    [/^Welcome, (.+)\. Your account was created on this device only\.$/, 'Mirë se erdhe, $1. Llogaria u krijua vetëm në këtë pajisje.'],
     // Landing calculator
     [/^(\d+) years?$/, function (m, n) { return n + ' ' + pl(n, 'vit', 'vjet'); }],
     [/^(\d+)y$/, '$1v']

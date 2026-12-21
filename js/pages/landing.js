@@ -38,7 +38,65 @@ if (user) {
   $('#nav-actions').innerHTML = `<a class="btn btn-lime" href="dashboard.html">Open my dashboard</a>`;
 }
 
+/* ---------- Search and filter the six feature cards ---------- */
+// Topics: input / click events, regular expressions, Array.filter,
+// the hidden attribute, aria-pressed and an aria-live message.
+const featureSearch = $('#feature-search');
+const featureCards = [...document.querySelectorAll('#feature-list > li')];
+const filterButtons = [...document.querySelectorAll('.feature-filters [data-filter]')];
+let featureGroup = 'all';
+
+// Escapes characters such as "." or "(" so the user's text is matched literally
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function filterFeatures() {
+  const query = featureSearch.value.trim().replace(/\s+/g, ' ');
+  // Every word must appear somewhere in the card (case-insensitive), e.g. "csv report"
+  const words = query ? query.split(' ').map(w => new RegExp(escapeRegExp(w), 'i')) : [];
+
+  const visible = featureCards.filter(card => {
+    const inGroup = featureGroup === 'all' || card.dataset.group === featureGroup;
+    const text = `${card.textContent} ${card.dataset.keywords}`;
+    const show = inGroup && words.every(re => re.test(text));
+    card.hidden = !show;
+    return show;
+  });
+
+  $('#feature-list').classList.toggle('is-filtered', visible.length < featureCards.length);
+  $('#feature-count').textContent = `Showing ${visible.length} of ${featureCards.length} features`;
+  $('#feature-empty').hidden = visible.length > 0;
+  $('#feature-empty-text').textContent = query
+    ? `No feature matches “${query}”.`
+    : 'No feature matches your search.';
+}
+
+featureSearch.addEventListener('input', filterFeatures);
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  featureGroup = button.dataset.filter;
+  filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  filterFeatures();
+}));
+$('#feature-clear').addEventListener('click', () => {
+  featureSearch.value = '';
+  featureGroup = 'all';
+  filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+  filterFeatures();
+  featureSearch.focus();
+});
+
 /* ---------- Savings calculator ---------- */
+// The three sliders are <input type="range">. Their HTML attributes set the limits:
+//   min  = the smallest value allowed     (e.g. min="10"  → at least €10 a month)
+//   max  = the largest value allowed      (e.g. max="1000"→ at most €1,000 a month)
+//   step = how much one move changes it   (e.g. step="0.5" → 0%, 0.5%, 1% … for interest)
+//   value= the starting position when the page loads
+// The browser keeps the slider inside these limits, but project() below still
+// checks its own parameters, so it is safe to call from anywhere.
+const LIMITS = {
+  monthly: { min: 10, max: 1000 },
+  years: { min: 1, max: 30 },
+  yearlyRate: { min: 0, max: 8 },
+};
 const form = $('#calc-form');
 const fig = $('#calc-fig');
 const euro = v => formatMoney(v, 'EUR').replace(/\.00$/, '');
@@ -49,6 +107,20 @@ const euroShort = v => formatMoney(v, 'EUR', { compact: v >= 1000 });
  * Returns one row per year: how much was paid in and how much is interest.
  */
 function project(monthly, years, yearlyRate) {
+  // Independent parameter checks: each one must be a finite number inside its range,
+  // and the number of years must be a whole number.
+  const params = { monthly, years, yearlyRate };
+  for (const [name, value] of Object.entries(params)) {
+    const { min, max } = LIMITS[name];
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      throw new TypeError(`project(): "${name}" must be a number, got ${value}`);
+    }
+    if (value < min || value > max) {
+      throw new RangeError(`project(): "${name}" must be between ${min} and ${max}, got ${value}`);
+    }
+  }
+  if (!Number.isInteger(years)) throw new RangeError(`project(): "years" must be a whole number, got ${years}`);
+
   const r = yearlyRate / 100 / 12;
   let balance = 0;
   const rows = [];
@@ -100,7 +172,13 @@ function update() {
   $('#out-years').value = `${years} year${years > 1 ? 's' : ''}`;
   $('#out-rate').value = `${rate}%`;
 
-  rows = project(monthly, years, rate);
+  try {
+    rows = project(monthly, years, rate);
+  } catch (err) {
+    // Should never happen with the sliders, but never draw from bad input
+    console.error(err);
+    return;
+  }
   const last = rows.at(-1);
   $('#calc-total').textContent = euro(Math.round(last.total));
   $('#calc-in').textContent = euro(last.paid);

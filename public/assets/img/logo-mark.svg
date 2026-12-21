@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Savely">
+  <!-- The Savely mark: a coin above a slot -->
+  <rect width="64" height="64" rx="16" fill="#003128"/>
+  <circle cx="32" cy="27" r="13" fill="#c8ef7a"/>
+  <path d="M36.6 23.2c-.9-1.5-2.6-2.4-4.6-2.4-2.8 0-4.8 1.6-4.8 3.6 0 4.6 9.6 2.6 9.6 7.2 0 2-2 3.6-4.8 3.6-2 0-3.8-.9-4.7-2.4M32 18.5v2.3M32 35.2v2.3" fill="none" stroke="#00463c" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="14" y="44" width="36" height="6" rx="3" fill="#e6f5c8"/>
+</svg>
