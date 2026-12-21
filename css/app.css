@@ -476,3 +476,185 @@ th[aria-sort='ascending'] .sort-btn .icon { transform: rotate(180deg); }
 
 .budget-total { align-content: space-between; }
 .panel > .fig-tall { flex: 1; }
+
+/* ==========================================================
+   PHONES (600px and below): a compact, calm version of the
+   same pages. Nothing is hidden or removed, only sizes,
+   spacing and arrangement change.
+   ========================================================== */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+
+  /* Header: menu + actions on one row, title underneath */
+  .topbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "menu actions" "title title";
+    gap: 6px 8px;
+    padding: 10px 16px 14px;
+  }
+  #menu-toggle { grid-area: menu; margin-left: -8px; }
+  .topbar-actions { grid-area: actions; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
+  .topbar-title { grid-area: title; flex: none; }
+  .topbar h1 { font-size: 26px; line-height: 1.12; }
+  .topbar .sub { font-size: 14px; margin-top: 4px; }
+  .topbar-actions .btn { min-height: 38px; padding: 0 12px; }
+  .topbar-actions .input, .topbar-actions .select { min-height: 38px !important; font-size: 15px; padding-block: 6px; }
+  .topbar-actions .icon-btn { width: 38px; height: 38px; }
+
+  .content { gap: 14px; padding: 0 12px 32px; }
+  .panel { padding: 14px; gap: 12px; border-radius: 12px; }
+  .panel-head h2 { font-size: 17px; }
+  .panel-head p, .panel-link { font-size: 13px; }
+  .grid-2, .grid-3, .dash-grid, .dash-col { gap: 14px; }
+
+  /* Charts a little shorter */
+  .fig { min-height: 210px; }
+  .fig-tall { min-height: 230px; }
+  .fig-donut { min-height: 200px; }
+  .hero-chart { padding: 14px 12px 8px; }
+  .hero-chart .fig { min-height: 220px; }
+  svg text { font-size: 11px; }
+  .legend { font-size: 13px; gap: 12px; }
+
+  /* Category bars: name and amount on one line, bar underneath (no cut-off names) */
+  .hbars { gap: 12px; }
+  .hbar { grid-template-columns: minmax(0, 1fr) max-content; gap: 5px 10px; font-size: 14px; }
+  .hbar-label { grid-column: 1; grid-row: 1; white-space: normal; }
+  .hbar-value { grid-column: 2; grid-row: 1; }
+  .hbar-track { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+  .hbar-pct { display: none; }
+
+  /* Dashboard */
+  .dash-hero { border-radius: 12px; }
+  .balance-card { padding: 18px 16px; gap: 14px; }
+  .balance-big { font-size: 38px; }
+  .balance-change { font-size: 13px; margin-top: 6px; }
+  .kpi-list li { padding: 9px 0; font-size: 14px; }
+  .tx-item { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; padding: 9px 0; }
+  .tx-badge { width: 34px; height: 34px; border-radius: 9px; font-size: 12px; }
+  .tx-main strong { font-size: 15px; }
+  .tx-main span { font-size: 12px; }
+  .tx-amount { font-size: 15px; }
+  .insight { padding: 12px 14px; font-size: 14px; }
+  .converter { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  .converter .swap { transform: none; justify-self: center; margin-bottom: 2px; }
+  .converter-result { font-size: 24px; }
+  .meter-top { font-size: 13px; }
+
+  /* Forms: same 16px text (stops iPhone zooming in), slimmer boxes */
+  .input, .select, .textarea { min-height: 42px; padding: 8px 11px; }
+  .select { padding-right: 32px; background-position: right 10px center; }
+  .field { gap: 4px; }
+  .field > label, .label { font-size: 13px; }
+  .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
+  .btn-small { min-height: 34px; padding: 0 10px; font-size: 13px; }
+
+  /* Transactions */
+  #filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #filters .search { grid-column: 1 / -1; }
+  #filters .btn { align-self: end; }
+  .summary-strip { gap: 4px 16px; padding: 10px 14px; font-size: 14px; }
+  .stack tbody tr { padding: 10px 12px; gap: 2px 10px; }
+  .stack td.note-cell { font-size: 15px; }
+  .stack td.col-date { font-size: 12px; }
+  .stack td.col-amount { font-size: 15px; }
+  .stack td.col-actions .icon-btn { width: 32px; height: 32px; }
+  .stack td.col-actions .icon { width: 17px; height: 17px; }
+  .tag { font-size: 11px; }
+  .pagination { justify-content: center; text-align: center; font-size: 13px; }
+  .pagination p { width: 100%; }
+  .pagination .btn-small { min-height: 32px; min-width: 32px; padding: 0 8px; }
+
+  /* Budgets */
+  .budget-summary { gap: 14px; }
+  .budget-total { padding: 18px 16px; gap: 12px; }
+  .budget-total .big { font-size: 36px; }
+  .budget-total .facts { gap: 4px 18px; font-size: 14px; }
+  .rule-split { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .rule-split div { padding: 10px 8px; }
+  .rule-split output { font-size: 16px; }
+  .rule-split span { font-size: 11px; }
+  .budget-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .budget-card { padding: 14px; gap: 8px; }
+  .budget-card h3 { font-size: 15px; }
+  .budget-card .amounts b { font-size: 18px; }
+  .budget-card .forecast { font-size: 12px; }
+  .budget-edit-row { grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; }
+
+  /* Goals */
+  .goals-top { padding: 18px 16px; gap: 14px; }
+  .goals-top .big { font-size: 34px; }
+  .goals-top p { font-size: 14px; margin-top: 4px; }
+  .goal-filters { gap: 8px; }
+  .goal-filters > div:last-child { width: 100%; }
+  .goal-filters .select { flex: 1; }
+  .goal-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .goal-card { padding: 14px; gap: 12px; }
+  .goal-card-head { gap: 10px; }
+  .goal-card h3 { font-size: 17px; }
+  .ring { width: 54px; height: 54px; }
+  .goal-stats b { font-size: 15px; }
+  .goal-note { font-size: 13px; padding: 8px 10px; }
+
+  /* Reports */
+  .report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-kpis div { padding: 12px 14px; border-top: 1px solid var(--rule); border-left: 0; }
+  .report-kpis div:nth-child(-n + 2) { border-top: 0; }
+  .report-kpis div:nth-child(even) { border-left: 1px solid var(--rule); }
+  .report-kpis div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .report-kpis dt { font-size: 12px; }
+  .report-kpis dd { font-size: 20px; }
+  .cal-day { border-radius: 5px; font-size: 11px; }
+  .cal-day span { top: 3px; left: 4px; }
+  .top-list li { grid-template-columns: 24px minmax(0, 1fr) auto; font-size: 14px; }
+  .top-list li::before { width: 22px; height: 22px; font-size: 12px; }
+  #month-table { font-size: 13px; }
+  #month-table th, #month-table td { padding: 9px 6px; }
+  #month-table th:first-child, #month-table td:first-child { padding-left: 12px; }
+  #month-table th:last-child, #month-table td:last-child { padding-right: 12px; }
+  .data-table caption { padding: 12px; }
+
+  /* Settings */
+  .settings-layout { gap: 12px; }
+  .settings-nav { gap: 2px; }
+  .settings-nav a { padding: 6px 10px; font-size: 14px; }
+  .avatar-edit { gap: 10px; }
+  .avatar-edit .avatar { width: 56px; height: 56px; font-size: 19px; }
+  .theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .theme-option span { padding: 8px 6px 6px; font-size: 13px; }
+  .theme-option i { width: 100%; height: 34px; }
+  .cat-table { table-layout: fixed; }
+  .cat-table th:nth-child(1), .cat-table td:nth-child(1) { width: 52px; }
+  .cat-table th:nth-child(3), .cat-table td:nth-child(3) { width: 48px; }
+  .cat-table th:nth-child(4), .cat-table td:nth-child(4) { width: 44px; }
+  .cat-table th, .cat-table td { padding: 6px 6px; }
+  .cat-table input[type='text'] { width: 100%; min-height: 36px; font-size: 16px; }
+  .cat-table input[type='color'] { width: 34px; height: 34px; }
+  #cat-form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+
+  /* Dialogs become a sheet that slides up from the bottom */
+  .dialog {
+    width: 100%; max-width: none;
+    margin: auto 0 0;
+    max-height: 92dvh;
+    border-radius: 16px 16px 0 0;
+  }
+  .dialog > form, .dialog-body { padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
+  .dialog-title { font-size: 21px; }
+  .dialog .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dialog-actions .btn { flex: 1; }
+  .dialog[open] { animation: sheet-in .25s var(--ease); }
+  @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
+
+  .toasts { bottom: 12px; }
+  .toast { font-size: 14px; padding: 10px 14px; }
+}
+
+/* Very small phones (360px and below) */
+@media (max-width: 360px) {
+  .topbar h1 { font-size: 24px; }
+  .balance-big, .budget-total .big, .goals-top .big { font-size: 32px; }
+  .report-kpis dd { font-size: 18px; }
+  .rule-split output { font-size: 14px; }
+}
