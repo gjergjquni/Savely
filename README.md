@@ -20,13 +20,15 @@ Course: **Programming in the World Wide Web**. Project name: **Savely** (expense
 
 ## Who did what
 
-| Member | Main work |
-|---|---|
-| **Gjergj Çuni** | Project idea and design; HTML pages (home, login, register, dashboard, budgets, reports, settings); CSS (variables, dark mode, layout, responsive phone layout); JavaScript data layer (`store.js`, `auth.js`, `validation.js`, `charts.js`, `currency.js`); the English / Albanian language switch; deployment on Vercel |
-| **Ledion Rrahimi** | Vite set-up (`package.json`, `vite.config.js`, multi-page build); moving the fonts and icons to `public/`; the React structure in `src/` and the React **Transactions** and **Goals** pages with their components |
-| **Jeta Krasniqi** | Transactions page layout: filter labels and dates that stay fully visible on every screen size; testing the pages |
+Every row links to the real commits on GitHub, so each person's work can be checked line by line.
 
-The full history of who changed what is in the [commit list](https://github.com/gjergjquni/Savely/commits/main).
+| Member | Main work | Commits |
+|---|---|---|
+| **Gjergj Çuni** ([@gjergjquni](https://github.com/gjergjquni)) | Project idea and design; HTML pages (home, login, register, dashboard, budgets, reports, settings); CSS (variables, dark mode, layout, responsive phone and tablet layout); JavaScript data layer (`store.js`, `auth.js`, `validation.js`, `charts.js`, `currency.js`); English / Albanian language switch; feature search on the home page; deployment on Vercel | [`20b7bad`](https://github.com/gjergjquni/Savely/commit/20b7bad2c6284de91dc933b89b32072f83bc2d24) Add Savely: expense, budget and savings tracker<br>[`4a568db`](https://github.com/gjergjquni/Savely/commit/4a568db32a2f43fca483af08740aac8594986262) Make the home page hero fit one screen on every device<br>[`d3a12c3`](https://github.com/gjergjquni/Savely/commit/d3a12c3737351e81266de3c7b543ddd31999b013) Hero: two-line title and a QR code to open the live site<br>[`78864ff`](https://github.com/gjergjquni/Savely/commit/78864ffbcd3e43c06aded431ecbc7ea01a105552) Phone layout: smaller, cleaner spacing on every page<br>[`961ab2a`](https://github.com/gjergjquni/Savely/commit/961ab2a57974c7d2cbc7a63ed330946c3eea0227) Sidebar: show the full name and email<br>[`47f7b36`](https://github.com/gjergjquni/Savely/commit/47f7b366f79460281b217ef330bdb08a216a91a2) Add English / Albanian language switch and hide the page scrollbar<br>[`3728433`](https://github.com/gjergjquni/Savely/commit/3728433005ef7df4eaca2a8322bd7ffb273ca399) Rubric fixes: logo images with alt, full nav on login and register, feature search and filter, sign-up confirmation, calculator checks, README authors, sources and AI |
+| **Ledion Rrahimi** ([@ledionrrahimi22](https://github.com/ledionrrahimi22)) | Vite set-up (`package.json`, `vite.config.js`, multi-page build); moving fonts and icons to `public/`; the React structure in `src/`; the React **Transactions** and **Goals** pages and their components | [`97c9281`](https://github.com/gjergjquni/Savely/commit/97c9281ba9753592056be4f8eab4c9bd2f4227e0) Add Vite and organize React pages |
+| **Jeta Krasniqi** ([@Jeta-Krasniqi](https://github.com/Jeta-Krasniqi)) | Transactions page layout: filter labels and dates that stay fully visible on every screen size; testing the pages | [`96983a0`](https://github.com/gjergjquni/Savely/commit/96983a0fa8aa14f904b41027f6f50d9699f0ec05) Keep transaction filter labels and dates fully visible |
+
+All commits by one person: [Gjergj](https://github.com/gjergjquni/Savely/commits/main?author=gjergjquni) · [Ledion](https://github.com/gjergjquni/Savely/commits/main?author=ledionrrahimi22) · [Jeta](https://github.com/gjergjquni/Savely/commits/main?author=Jeta-Krasniqi) · [full history](https://github.com/gjergjquni/Savely/commits/main)
 
 ## Sources
 
@@ -111,7 +113,7 @@ Other details: an **English / Albanian (EN | SQ) language switch** on every page
 ### Chapter 7: Layout
 - **CSS Grid**: the app shell, dashboard, budget cards, calendar, settings.
 - **Flexbox**: toolbars, headers, buttons, lists.
-- **Responsive design** with media queries at 1180px, 960px, 720px and 600px. On phones the sidebar slides in as a menu and tables become stacked cards.
+- **Responsive design** with media queries at 1180px, **1000px** (tablets and small laptops: tighter tables so every column fits), 960px, 800px (two-line transaction rows on tablets), 720px, 600px and 360px. On phones the sidebar slides in as a menu and tables become stacked cards.
 - **Effects**: transitions, transforms, keyframe animations (bars grow, dialogs fade in, confetti), gradients, shadows and `backdrop-filter`. Animations turn off with `prefers-reduced-motion`.
 - **Print stylesheet** (`@media print`) for Reports.
 
