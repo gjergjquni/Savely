@@ -123,3 +123,14 @@
   .auth-main > .lang-switch { position: static; justify-self: end; margin-bottom: 4px; }
   .auth-main { padding-top: 16px; }
 }
+
+/* Note shown when someone is already logged in */
+.auth-session {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--surface-2, #f3f6f4); border: 1px solid var(--rule);
+  font-size: 14px; color: var(--muted);
+}
+.auth-session b { color: var(--ink, inherit); }
+.auth-session a, .auth-session .link-btn { margin-left: 6px; color: var(--income); font-weight: 600; }
+.auth-session .link-btn { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }

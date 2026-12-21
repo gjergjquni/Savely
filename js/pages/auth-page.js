@@ -5,7 +5,7 @@
    URLSearchParams (redirect back after login).
    ========================================================== */
 
-import { login, register, loginDemo, currentUser, updateUser, AuthError } from '../auth.js';
+import { login, register, loginDemo, currentUser, updateUser, logout, AuthError } from '../auth.js';
 import { DataStore } from '../store.js';
 import { buildDemoData } from '../seed.js';
 import { patterns, passwordStrength, validateForm, liveValidate, setFieldError } from '../validation.js';
@@ -17,8 +17,22 @@ const alertBox = $('#form-alert');
 const next = new URLSearchParams(location.search).get('next');
 const destination = next && /^[a-z-]+\.html$/.test(next) ? next : 'dashboard.html';
 
-// Already logged in? Go straight to the app.
-if (currentUser()) location.replace(destination);
+// Already logged in? Stay on this page (so you can still create another
+// account or log in as someone else) and show a small note with a shortcut.
+const signedIn = currentUser();
+if (signedIn) {
+  const note = document.createElement('p');
+  note.className = 'auth-session';
+  note.innerHTML = '<span>You are already logged in as <b></b>.</span>'
+    + '<a href="dashboard.html">Open dashboard</a> <button type="button" class="link-btn">Log out</button>';
+  note.querySelector('b').textContent = signedIn.name;
+  note.querySelector('button').addEventListener('click', () => {
+    logout();
+    note.remove();
+  });
+  const card = document.querySelector('.auth-card');
+  card.insertBefore(note, card.firstChild);
+}
 
 /* ---------- Show / hide password ---------- */
 document.querySelectorAll('[data-toggle-password]').forEach(btn => {

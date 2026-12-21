@@ -174,6 +174,8 @@
     'Clear search': 'Pastro kërkimin',
 
     // ---- Login / register ----
+    'You are already logged in as': 'Je kyçur tashmë si',
+    'Open dashboard': 'Hap panelin',
     'Account created · Savely': 'Llogaria u krijua · Savely',
     'Your account is ready': 'Llogaria jote është gati',
     'This is a local demo: there is no server. Your account and your data are saved only in this browser (localStorage).': 'Ky është një demo lokal: nuk ka server. Llogaria dhe të dhënat ruhen vetëm në këtë shfletues (localStorage).',
