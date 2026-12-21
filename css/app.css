@@ -658,3 +658,17 @@ th[aria-sort='ascending'] .sort-btn .icon { transform: rotate(180deg); }
   .report-kpis dd { font-size: 18px; }
   .rule-split output { font-size: 14px; }
 }
+
+/* Sidebar user card: full name and email, no "..." */
+.user-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "avatar name out" "mail mail mail";
+  align-items: center; column-gap: 10px; row-gap: 8px;
+  padding: 14px 8px 4px;
+}
+.user-card .avatar { grid-area: avatar; }
+.user-card .who { display: contents; }
+.user-card .who strong { grid-area: name; white-space: normal; overflow: visible; text-overflow: clip; font-size: 14px; line-height: 1.3; overflow-wrap: break-word; }
+.user-card .who span { grid-area: mail; white-space: normal; overflow: visible; text-overflow: clip; font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; padding: 8px 10px; border-radius: 8px; background: rgb(255 255 255 / .07); }
+.user-card .icon-btn { grid-area: out; }
