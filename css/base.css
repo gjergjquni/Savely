@@ -285,3 +285,39 @@ legend { padding: 0; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================
+   Hide the page scrollbar (the page still scrolls normally)
+   ========================================================== */
+html, body, .sidebar { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ==========================================================
+   Language switch: EN | SQ (added by i18n.js)
+   ========================================================== */
+.lang-switch {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  padding: 3px; gap: 2px;
+  border: 1px solid var(--rule, rgb(0 0 0 / .12)); border-radius: 999px;
+  background: var(--surface, #fff);
+}
+.lang-switch button {
+  min-width: 34px; height: 28px; padding: 0 8px;
+  border: 0; border-radius: 999px; background: transparent;
+  font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .04em;
+  color: var(--muted, #5b6b66); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lang-switch button:hover { color: var(--text, #10201c); }
+.lang-switch button[aria-pressed="true"] { background: #00463c; color: #fff; }
+.lang-switch button:focus-visible { outline: 2px solid #c8ef7a; outline-offset: 1px; }
+
+/* On the green home-page header */
+.site-header .lang-switch { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .22); margin-left: 12px; }
+.site-header .lang-switch button { color: rgb(255 255 255 / .8); }
+.site-header .lang-switch button:hover { color: #fff; }
+.site-header .lang-switch button[aria-pressed="true"] { background: #c8ef7a; color: #00463c; }
+
+/* Login / register: top-right corner of the form side */
+.auth-main { position: relative; }
+.auth-main > .lang-switch { position: absolute; top: 18px; right: 18px; z-index: 2; }

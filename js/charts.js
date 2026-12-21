@@ -5,7 +5,7 @@
    Topics: DOM, SVG, events, closures, array functions.
    ========================================================== */
 
-import { escapeHTML, parseDate } from './utils.js';
+import { escapeHTML, parseDate, localDate } from './utils.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -83,7 +83,7 @@ export function areaChart(container, points, { format = v => v, label = 'Balance
       ${ticks.map(t => `<line class="grid" x1="${m.left}" x2="${W - m.right}" y1="${y(t)}" y2="${y(t)}"/>
         <text class="axis" x="${m.left - 8}" y="${y(t) + 4}" text-anchor="end">${escapeHTML(format(t, true))}</text>`).join('')}
       ${monthTicks.filter((_, k) => k % every === 0).map(({ p, i }) => `
-        <text class="axis" x="${x(i)}" y="${H - 8}" text-anchor="middle">${parseDate(p.date).toLocaleDateString('en-GB', { month: 'short' })}</text>`).join('')}
+        <text class="axis" x="${x(i)}" y="${H - 8}" text-anchor="middle">${localDate(parseDate(p.date), { month: 'short' })}</text>`).join('')}
       <path d="${area}" fill="url(#areaFill)"/>
       <path d="${line}" class="series-line"/>
       <circle cx="${x(points.length - 1)}" cy="${y(values.at(-1))}" r="5" class="end-dot"/>
@@ -102,7 +102,7 @@ export function areaChart(container, points, { format = v => v, label = 'Balance
       cross.setAttribute('x1', x(idx)); cross.setAttribute('x2', x(idx));
       dot.setAttribute('cx', x(idx)); dot.setAttribute('cy', y(p.value));
       cross.setAttribute('visibility', 'visible'); dot.setAttribute('visibility', 'visible');
-      showTip(tip, `<span>${parseDate(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span><b>${escapeHTML(format(p.value))}</b>`, x(idx), y(p.value), W);
+      showTip(tip, `<span>${localDate(parseDate(p.date), { day: 'numeric', month: 'short' })}</span><b>${escapeHTML(format(p.value))}</b>`, x(idx), y(p.value), W);
     };
     const leave = () => {
       tip.hidden = true;

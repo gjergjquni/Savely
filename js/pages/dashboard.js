@@ -7,7 +7,7 @@ import { areaChart, barChart, categoryBars } from '../charts.js';
 import { getRates, convert, CURRENCY_NAMES } from '../currency.js';
 import {
   monthKey, addMonths, lastMonths, formatMonth, todayISO, toISODate, relativeDay,
-  greeting, escapeHTML, initials, percent, daysInMonth, parseDate,
+  greeting, escapeHTML, initials, percent, daysInMonth, parseDate, localDate,
 } from '../utils.js';
 
 const { user, store, money } = initApp();
@@ -175,7 +175,7 @@ async function setupConverter() {
   const load = async force => {
     $('#fx-meta').textContent = 'Loading exchange rates…';
     data = await getRates({ force });
-    const when = data.date ? parseDate(data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : '';
+    const when = data.date ? localDate(parseDate(data.date), { day: 'numeric', month: 'long' }) : '';
     $('#fx-meta').textContent = data.source === 'offline'
       ? 'Offline: using approximate rates.'
       : `European Central Bank rates from ${when}. ALL and MKD are approximate.`;

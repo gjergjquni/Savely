@@ -29,13 +29,13 @@ export function GoalCard({ goal, money, onContribute, onEdit, onDelete }) {
       </div>
 
       {info.done && (
-        <p className="goal-done-mark"><Icon name="i-check" /> Goal reached{goal.completedAt ? ` on ${formatDate(goal.completedAt)}` : ''}</p>
+        <p className="goal-done-mark"><Icon name="i-check" /> {`Goal reached${goal.completedAt ? ` on ${formatDate(goal.completedAt)}` : ''}`}</p>
       )}
       {!info.done && info.late && (
         <p className="goal-note late">The target date has passed. Pick a new date or keep saving.</p>
       )}
       {!info.done && !info.late && info.perMonth !== null && (
-        <p className="goal-note">Save <b>{money(info.perMonth)}</b> a month for {info.monthsLeft} month{info.monthsLeft === 1 ? '' : 's'} to make it.</p>
+        <p className="goal-note">Save <b>{money(info.perMonth)}</b> {`a month for ${info.monthsLeft} month${info.monthsLeft === 1 ? '' : 's'} to make it.`}</p>
       )}
 
       <div className="goal-actions">

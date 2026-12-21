@@ -297,3 +297,9 @@ html { scroll-behavior: smooth; }
   .cta .hero-cta { width: 100%; }
   .cta .hero-cta .btn { flex: 1 1 100%; }
 }
+
+/* Language switch on small screens: sits left of the menu button */
+@media (max-width: 860px) {
+  .header-inner > .lang-switch { order: 2; margin-left: auto; }
+  .header-inner > .nav-toggle { order: 3; margin-left: 4px; }
+}

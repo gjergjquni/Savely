@@ -74,15 +74,36 @@ export function daysInMonth(key) {
   return new Date(y, m, 0).getDate();
 }
 
+/* ---------- Dates in the chosen language (English or Albanian) ---------- */
+// i18n.js sets <html lang="sq"> when Albanian is chosen. Not every browser
+// ships Albanian month names in Intl, so they are written out here.
+const SQ_MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'];
+const SQ_MONTHS_SHORT = ['jan', 'shk', 'mar', 'pri', 'maj', 'qer', 'korr', 'gush', 'sht', 'tet', 'nën', 'dhj'];
+const SQ_DAYS = ['e diel', 'e hënë', 'e martë', 'e mërkurë', 'e enjte', 'e premte', 'e shtunë'];
+const isAlbanian = () => typeof document !== 'undefined' && document.documentElement.lang === 'sq';
+const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Like toLocaleDateString('en-GB', opts), but also speaks Albanian. */
+export function localDate(date, opts = {}) {
+  if (!isAlbanian()) return date.toLocaleDateString('en-GB', opts);
+  const parts = [];
+  if (opts.weekday) parts.push(SQ_DAYS[date.getDay()]);
+  if (opts.day) parts.push(String(date.getDate()));
+  if (opts.month) parts.push(opts.month === 'long' ? SQ_MONTHS[date.getMonth()] : SQ_MONTHS_SHORT[date.getMonth()]);
+  if (opts.year) parts.push(String(date.getFullYear()));
+  // A month on its own ("Dhjetor 2026", "Dhj") starts with a capital letter
+  return opts.day || opts.weekday ? parts.join(' ') : capital(parts.join(' '));
+}
+
 export function formatMonth(key, style = 'long') {
-  return parseDate(`${key}-01`).toLocaleDateString('en-GB', {
+  return localDate(parseDate(`${key}-01`), {
     month: style,
     year: style === 'long' ? 'numeric' : undefined,
   });
 }
 
 export function formatDate(iso, opts = { day: 'numeric', month: 'short', year: 'numeric' }) {
-  return parseDate(iso).toLocaleDateString('en-GB', opts);
+  return localDate(parseDate(iso), opts);
 }
 
 /** "Today", "Yesterday", or a short date. */
@@ -90,7 +111,7 @@ export function relativeDay(iso) {
   const diff = Math.round((parseDate(todayISO()) - parseDate(iso)) / 86400000);
   if (diff === 0) return 'Today';
   if (diff === 1) return 'Yesterday';
-  if (diff > 1 && diff < 7) return parseDate(iso).toLocaleDateString('en-GB', { weekday: 'long' });
+  if (diff > 1 && diff < 7) return localDate(parseDate(iso), { weekday: 'long' });
   return formatDate(iso, { day: 'numeric', month: 'short' });
 }
 
